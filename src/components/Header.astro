@@ -52,18 +52,18 @@ const path = Astro.url.pathname;
 
 <style>
   .site-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
-  /* il blur sta su un pseudo-elemento: sull'header renderebbe il menu mobile (fixed) relativo all'header */
-  .site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(255 255 255 / .82); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); }
+  /* sfondo su pseudo-elemento: lasciare così (un backdrop-filter sull'header renderebbe il menu mobile relativo all'header) */
+  .site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fff; }
   .site-header.is-open::before { background: #fff; }
   .site-header.is-scrolled { border-color: var(--line); box-shadow: 0 6px 24px -18px rgb(13 26 58 / .4); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; }
   .nav { display: flex; align-items: center; gap: 18px; }
   .nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
-  .nav ul a { display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border-radius: 10px; text-decoration: none; color: var(--ink-2); font-weight: 600; font-size: .95rem; white-space: nowrap; }
-  .nav ul a:hover { background: #eef3fb; color: var(--ink); }
+  .nav ul a { display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border-radius: 8px; text-decoration: none; color: var(--ink-2); font-weight: 600; font-size: .95rem; white-space: nowrap; }
+  .nav ul a:hover { background: #f3f5f8; color: var(--ink); }
   .nav ul a[aria-current='page'] { color: var(--brand); background: #eaf1ff; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(135deg, var(--g1), var(--g2)); }
-  .menu-btn { display: none; width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); place-items: center; cursor: pointer; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--g1); }
+  .menu-btn { display: none; width: 46px; height: 46px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); place-items: center; cursor: pointer; }
   .menu-btn :global(.i-close) { display: none; }
   .is-open .menu-btn :global(.i-open) { display: none; }
   .is-open .menu-btn :global(.i-close) { display: block; }

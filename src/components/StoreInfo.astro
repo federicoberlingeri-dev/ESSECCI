@@ -21,7 +21,7 @@ const embed = `https://www.google.com/maps?q=${q}&output=embed`;
     {d.whatsapp && <div><dt><Icon name="whatsapp" size={20} /><span class="sr-only">WhatsApp</span></dt><dd><a href={waHref(d.whatsapp)} target="_blank" rel="noopener">Scrivici su WhatsApp</a></dd></div>}
     <div><dt><Icon name="mail" size={20} /><span class="sr-only">Email</span></dt><dd>{daConfermare(d.email) ? d.email : <a href={`mailto:${d.email}`}>{d.email}</a>}</dd></div>
     <div><dt><Icon name="clock" size={20} /><span class="sr-only">Orari</span></dt>
-      <dd><table class="hours"><tbody>{d.orari.map((o) => <tr><th scope="row">{o.giorni}</th><td>{o.ore}</td></tr>)}</tbody></table></dd>
+      <dd><table class="hours"><tbody>{d.orari.map((o) => <tr><th scope="row">{o.giorni}</th><td>{daConfermare(o.ore) ? <span class="placeholder-note">{o.ore}</span> : o.ore}</td></tr>)}</tbody></table></dd>
     </div>
   </dl>
   <Social social={d.social} nome={d.nome} />
@@ -57,7 +57,7 @@ const embed = `https://www.google.com/maps?q=${q}&output=embed`;
 <style>
   .store-info { display: flex; flex-direction: column; gap: 18px; }
   h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.3rem; }
-  .dot { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--g1), var(--g2)); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--g1); }
   dl { margin: 0; display: grid; gap: 12px; }
   dl > div { display: grid; grid-template-columns: 28px 1fr; gap: 10px; }
   dt { color: var(--accent); padding-top: 2px; }
@@ -66,7 +66,7 @@ const embed = `https://www.google.com/maps?q=${q}&output=embed`;
   .hours { border-collapse: collapse; width: 100%; font-size: .95rem; }
   .hours th { text-align: left; font-weight: 600; padding: 2px 16px 2px 0; color: var(--ink); }
   .hours td { padding: 2px 0; }
-  .map { border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 9; background: linear-gradient(135deg, #f1f5fb, #eaf7f5); }
+  .map { border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 9; background: #f3f5f8; }
   .map :global(iframe) { width: 100%; height: 100%; border: 0; }
   .map-btn { width: 100%; height: 100%; border: 0; background: transparent; display: grid; place-content: center; justify-items: center; gap: 6px; font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; padding: 16px; text-align: center; }
   .map-btn small { font-weight: 500; color: var(--muted); font-size: .78rem; }

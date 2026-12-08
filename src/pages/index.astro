@@ -65,9 +65,8 @@ const ld = negozi.map((n) => localBusinessLd(n, Astro.site!)).filter(Boolean) as
   <section class="section section--white" aria-labelledby="servizi-title">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Servizi in negozio</span>
-        <h2 id="servizi-title">In ogni settore, una risposta completa</h2>
-        <p>Non solo contratti: ti seguiamo prima, durante e dopo.</p>
+        <h2 id="servizi-title">Servizi in negozio</h2>
+        <p>Passaggio dati, configurazioni, analisi delle bollette e assistenza, nei negozi di Formigine e Maranello.</p>
       </div>
       <div class="grid grid-4">
         {servizi.map((s) => <ServiceCard servizio={s} />)}
@@ -104,8 +103,7 @@ const ld = negozi.map((n) => localBusinessLd(n, Astro.site!)).filter(Boolean) as
     <section class="section section--tight" aria-labelledby="promo-title">
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">Promozioni</span>
-          <h2 id="promo-title">Le promo in corso</h2>
+          <h2 id="promo-title">Promozioni in corso</h2>
         </div>
         <div class="grid grid-3">
           {promo.map((p) => <PromoCard promo={p} nomeGestore={nomeGestore(p.data.gestore)} />)}
@@ -121,8 +119,7 @@ const ld = negozi.map((n) => localBusinessLd(n, Astro.site!)).filter(Boolean) as
   <section class="section" id="dove-siamo" aria-labelledby="dove-title">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Dove siamo</span>
-        <h2 id="dove-title">Ti aspettiamo in negozio</h2>
+        <h2 id="dove-title">Dove siamo</h2>
       </div>
       <div class="grid grid-2">
         {negozi.map((n) => <StoreInfo negozio={n} mappa={false} />)}
@@ -139,30 +136,31 @@ const ld = negozi.map((n) => localBusinessLd(n, Astro.site!)).filter(Boolean) as
 
 <style>
   .hero { padding-block: clamp(48px, 8vw, 104px) clamp(8px, 2vw, 24px); position: relative; }
-  .hero::before, .hero::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(10px); pointer-events: none; }
-  .hero::before { width: 520px; height: 520px; left: -180px; top: 40px; background: radial-gradient(circle, rgb(255 45 70 / .16), rgb(37 99 235 / .10) 40%, transparent 68%); }
-  .hero::after { width: 560px; height: 560px; right: -200px; top: -40px; background: radial-gradient(circle, rgb(20 194 176 / .18), rgb(255 147 52 / .10) 42%, transparent 68%); }
+  /* due aloni appena accennati, nei colori dei due negozi */
+  .hero::before, .hero::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
+  .hero::before { width: 460px; height: 460px; left: -220px; top: 60px; background: radial-gradient(circle, rgb(255 45 70 / .08), rgb(37 99 235 / .05) 45%, transparent 68%); }
+  .hero::after { width: 480px; height: 480px; right: -240px; top: -20px; background: radial-gradient(circle, rgb(20 194 176 / .09), rgb(255 147 52 / .05) 45%, transparent 68%); }
   .hero-grid { display: grid; gap: 40px; align-items: center; text-align: center; justify-items: center; }
   .hero-grid.has-photo { grid-template-columns: 1.1fr .9fr; text-align: left; justify-items: start; }
   .hero-text { max-width: 860px; }
-  .grad { background: linear-gradient(90deg, var(--tim-2), #7c3aed 45%, var(--mb-1)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .grad { color: var(--brand-ink); display: block; }
   .lead { font-size: clamp(1.08rem, 1.7vw, 1.28rem); color: var(--muted); max-width: 680px; margin: 0 auto 28px; }
   .has-photo .lead { margin-inline: 0; }
   .hero-cta { justify-content: center; }
   .has-photo .hero-cta { justify-content: flex-start; }
   .hero-cta .btn { min-height: 54px; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--g1), var(--g2)); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--g1); }
   .trust { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; color: var(--ink-2); font-weight: 600; font-size: .95rem; }
   .has-photo .trust { justify-content: flex-start; }
   .trust li { display: flex; align-items: center; gap: 8px; }
-  .trust :global(svg) { color: var(--brand); }
+  .trust :global(svg) { color: var(--muted); }
   .hero-photo { padding: 0; overflow: hidden; }
   .hero-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 
   .section--stores { padding-top: clamp(40px, 5vw, 64px); }
   .stores { gap: clamp(28px, 4vw, 44px); }
   .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
-  .compare div { padding: 14px 18px; border-radius: 14px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--g1); font-size: .95rem; }
+  .compare div { padding: 14px 18px; border-radius: 8px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--g1); font-size: .95rem; }
   .compare strong { color: var(--accent); }
   .more { margin: 32px 0 0; }
 
@@ -170,7 +168,7 @@ const ld = negozi.map((n) => localBusinessLd(n, Astro.site!)).filter(Boolean) as
   .d2s h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
   .for { font-size: .95rem; margin-bottom: 24px; }
   .d2s-tools { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-  .d2s-tools li { display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 16px; background: #f7faff; border: 1px solid var(--line); }
+  .d2s-tools li { display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 10px; background: #f7f8fa; border: 1px solid var(--line); }
   .d2s-tools strong { display: block; color: var(--ink); }
   .d2s-tools span:not(.icon-badge) { font-size: .92rem; color: var(--muted); }
 

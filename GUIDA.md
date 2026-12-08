@@ -50,7 +50,7 @@ Il pannello `/admin/` non ha password proprie: si entra con un **account GitHub 
 ## Modulo contatti
 - Il cliente sceglie **negozio** e **esigenza**; i campi cambiano (allegato bolletta fino a 8 MB, data/fascia oraria per l’assistenza, dati azienda per Drive2Store).
 - Ogni richiesta arriva su uno di tre moduli Netlify: `contatti-formigine`, `contatti-maranello`, `contatti-drive2store`.
-- In Netlify → **Forms → Form notifications** si associa a ciascun modulo l’email di destinazione (es. negozio di Formigine, negozio di Maranello, referente Drive2Store).
+- In Netlify → **Forms → Form notifications** si associa a ciascun modulo l’email di destinazione. Oggi tutti e tre vanno a **sales@multiessecci.it** (l’oggetto della mail indica il modulo, quindi negozio e Drive2Store restano distinguibili); in futuro si può dare a ogni modulo una casella diversa.
 - Le richieste si leggono anche in Netlify → Forms (con l’allegato scaricabile).
 - Se si aggiunge un campo al modulo, aggiungerlo anche in `public/moduli-netlify.html`.
 
@@ -64,6 +64,22 @@ Il pannello `/admin/` non ha password proprie: si entra con un **account GitHub 
    - in `public/admin/config.yml` sostituire `OWNER/REPO` con il repository reale e aggiornare `site_url`.
 5. **Dominio:** Netlify → *Domain management → Add a domain*; impostare i DNS presso il registrar come indicato da Netlify. Il certificato **HTTPS** (Let’s Encrypt) si attiva in automatico.
 6. Impostare la variabile `SITE_URL=https://www.<dominio>` (Netlify → *Environment variables*) per canonical, sitemap e robots.
+
+## Dominio www.multiessecci.it (registrato su Aruba)
+Il dominio resta su Aruba e **la posta resta su Aruba**: si cambiano solo i puntamenti del sito, **non** i nameserver e **non** i record MX.
+
+1. **Netlify** → progetto *essecci* → *Domain management → Add a domain* → `www.multiessecci.it` (Netlify propone anche `multiessecci.it`: accettare). Impostare `www.multiessecci.it` come **dominio principale**.
+2. **Aruba** → Area clienti → *Gestione domini* → `multiessecci.it` → *Gestione DNS e puntamenti* (o *DNS avanzati*):
+   | Tipo | Nome | Valore |
+   |---|---|---|
+   | CNAME | `www` | `essecci.netlify.app` |
+   | A | `@` (dominio nudo) | `75.2.60.5` |
+   - Se esistono già record **A** o **CNAME** per `@` e `www` (pagina di cortesia Aruba), sostituirli.
+   - **Non toccare** i record `MX`, `mail`, `pop3`, `smtp`, `imap`, `webmail`, `TXT`/SPF: servono alle caselle info@ e sales@.
+   - Verificare in Netlify (*Domain management*) il valore IP indicato al momento: se diverso da quello sopra, vale quello di Netlify.
+3. Attendere la propagazione (da pochi minuti a 24 h). Netlify attiva da solo il certificato **HTTPS**.
+4. A dominio attivo: Netlify → *Environment variables* → `SITE_URL=https://www.multiessecci.it`, poi in `public/admin/config.yml` aggiornare `site_url` e `display_url`, e nell’app GitHub OAuth la *Homepage URL*. Rifare il deploy.
+5. `https://essecci.netlify.app` continuerà a funzionare e reindirizzerà al dominio definitivo.
 
 ## Sviluppo in locale
 ```bash

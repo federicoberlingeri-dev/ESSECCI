@@ -31,26 +31,38 @@
       "testo": "Supporto in negozio su linee, dispositivi e contratti."
     }
   ],
-  "indirizzo": "Via [DA CONFERMARE]",
-  "citta": "Maranello (MO)",
-  "telefono": "[DA CONFERMARE]",
-  "whatsapp": "",
-  "email": "[DA CONFERMARE]",
+  "indirizzo": "Via Nazionale 55",
+  "citta": "41053 Maranello (MO)",
+  "telefono": "0536 1800176",
+  "whatsapp": "0536 1800176",
+  "email": "sales@multiessecci.it",
   "orari": [
     {
-      "giorni": "Lunedì – Sabato",
+      "giorni": "Lunedì – Mercoledì",
+      "ore": "9:00 – 13:00 · 15:30 – 19:30"
+    },
+    {
+      "giorni": "Giovedì",
+      "ore": "Chiuso"
+    },
+    {
+      "giorni": "Venerdì",
       "ore": "[DA CONFERMARE]"
     },
     {
+      "giorni": "Sabato",
+      "ore": "9:00 – 13:00 · 15:30 – 19:30"
+    },
+    {
       "giorni": "Domenica",
-      "ore": "[DA CONFERMARE]"
+      "ore": "Chiuso"
     }
   ],
   "mappa": "",
   "foto": "",
   "social": {
-    "facebook": "",
-    "instagram": "",
+    "facebook": "https://www.facebook.com/multiservicemaranello",
+    "instagram": "https://www.instagram.com/multiservice_maranello",
     "linkedin": ""
   },
   "ordine": 2

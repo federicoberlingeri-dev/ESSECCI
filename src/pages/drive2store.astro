@@ -86,8 +86,8 @@ const p = await getPagina('drive2store');
   h1 .sub { display: block; font-size: .55em; color: var(--brand); margin-top: .3em; letter-spacing: -.01em; }
   .flow { display: grid; gap: 0; padding: 28px; }
   .flow-step { display: flex; align-items: center; gap: 14px; font-weight: 700; color: var(--ink); }
-  .flow-step.is-goal .icon-badge { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; border: 0; }
-  .flow-line { width: 2px; height: 22px; margin-left: 25px; background: linear-gradient(var(--g1), var(--g2)); opacity: .5; }
+  .flow-step.is-goal .icon-badge { background: var(--brand); color: #fff; border: 0; }
+  .flow-line { width: 2px; height: 22px; margin-left: 25px; background: var(--line); }
   .targets { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 18px; }
   .targets li { display: flex; align-items: center; gap: 12px; font-weight: 700; color: var(--ink); padding: 20px 22px; }
   .targets :global(svg) { color: var(--brand); flex: none; }
@@ -95,7 +95,7 @@ const p = await getPagina('drive2store');
   .tool p { margin: 0; }
   .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 18px; counter-reset: s; }
   .steps li { position: relative; }
-  .steps .n { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 8px 20px -8px var(--brand-2); }
+  .steps .n { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; font-weight: 700; color: #fff; background: var(--brand); }
   .steps h3 { margin: 14px 0 6px; }
   .steps p { margin: 0; font-size: .97rem; }
   .why { display: grid; grid-template-columns: .8fr 1.2fr; gap: 32px; align-items: center; }

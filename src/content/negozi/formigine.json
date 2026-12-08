@@ -31,26 +31,38 @@
       "testo": "Supporto in negozio su linee, dispositivi e servizi TIM."
     }
   ],
-  "indirizzo": "Via [DA CONFERMARE]",
-  "citta": "Formigine (MO)",
-  "telefono": "[DA CONFERMARE]",
-  "whatsapp": "",
-  "email": "[DA CONFERMARE]",
+  "indirizzo": "Via San Francesco d’Assisi 38",
+  "citta": "41043 Formigine (MO)",
+  "telefono": "059 4346951",
+  "whatsapp": "059 4346951",
+  "email": "sales@multiessecci.it",
   "orari": [
     {
-      "giorni": "Lunedì – Sabato",
+      "giorni": "Lunedì – Mercoledì",
+      "ore": "9:00 – 19:30"
+    },
+    {
+      "giorni": "Giovedì",
+      "ore": "9:00 – 13:30"
+    },
+    {
+      "giorni": "Venerdì",
       "ore": "[DA CONFERMARE]"
     },
     {
+      "giorni": "Sabato",
+      "ore": "9:00 – 19:30"
+    },
+    {
       "giorni": "Domenica",
-      "ore": "[DA CONFERMARE]"
+      "ore": "Chiuso"
     }
   ],
   "mappa": "",
   "foto": "",
   "social": {
-    "facebook": "",
-    "instagram": "",
+    "facebook": "https://www.facebook.com/negoziotimformigine",
+    "instagram": "https://www.instagram.com/negoziotimformigine",
     "linkedin": ""
   },
   "ordine": 1

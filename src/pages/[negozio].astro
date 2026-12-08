@@ -8,7 +8,7 @@ import PromoCard from '../components/PromoCard.astro';
 import StoreInfo from '../components/StoreInfo.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Social from '../components/Social.astro';
-import { getNegozi, getGestori, getServizi, getPromo, temaNegozio, daConfermare, telHref, localBusinessLd, type NegozioId } from '../lib/data';
+import { getNegozi, getGestori, getServizi, getPromo, temaNegozio, daConfermare, telHref, localBusinessLd, nomeCitta, type NegozioId } from '../lib/data';
 
 export async function getStaticPaths() {
   return (await getNegozi()).map((n) => ({ params: { negozio: n.id }, props: { negozio: n } }));
@@ -36,7 +36,7 @@ const iconaPer = (t: string) => {
   if (s.includes('assistenza')) return 'headset';
   return 'star';
 };
-const citta = d.citta.replace(/\s*\(.*\)/, '');
+const citta = nomeCitta(d.citta);
 const ld = localBusinessLd(negozio, Astro.site!);
 ---
 <Base
@@ -142,8 +142,7 @@ const ld = localBusinessLd(negozio, Astro.site!);
     <section class="section" aria-labelledby="servizi-title">
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">Servizi in negozio</span>
-          <h2 id="servizi-title">Non solo offerte</h2>
+          <h2 id="servizi-title">Servizi in negozio</h2>
         </div>
         <div class="grid grid-4">{servizi.map((s) => <ServiceCard servizio={s} negozio={id} />)}</div>
       </div>
@@ -191,7 +190,7 @@ const ld = localBusinessLd(negozio, Astro.site!);
   .offer p { margin: 0; font-size: .96rem; }
   .cat h3 { font-size: 1.05rem; color: var(--accent); }
   .cat ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .cat li { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; background: #f6f9fc; border: 1px solid var(--line); }
+  .cat li { display: grid; gap: 2px; padding: 10px 12px; border-radius: 8px; background: #f7f8fa; border: 1px solid var(--line); }
   .cat li strong { color: var(--ink); font-size: 1.05rem; }
   .cat li small { color: var(--muted); }
   .cat img { height: 28px; width: auto; }

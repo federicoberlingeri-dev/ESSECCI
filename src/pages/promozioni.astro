@@ -71,7 +71,7 @@ const nomeGestore = (id: string) => gestori.find((g) => g.id === id)?.data.nome;
 <style>
   .filters { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 36px; }
   .filters .is-on { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .dot { width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(135deg, var(--g1), var(--g2)); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--g1); }
   .soc { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
   .soc h3 { margin: 0; }
   [data-promo][hidden] { display: none; }

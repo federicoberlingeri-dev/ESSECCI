@@ -2,7 +2,7 @@
 // Card grande di un negozio (Home): elemento chiave del "capire in 3 secondi".
 import Icon from './Icon.astro';
 import StoreArt from './StoreArt.astro';
-import { getGestori, temaNegozio, type NegozioId } from '../lib/data';
+import { getGestori, temaNegozio, nomeCitta, type NegozioId } from '../lib/data';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props { negozio: CollectionEntry<'negozi'> }
@@ -31,7 +31,7 @@ const gestori = id === 'maranello' ? await getGestori('maranello') : [];
   )}
   {id === 'formigine' && d.clienti && <p class="clients"><Icon name="users" size={18} />{d.clienti}</p>}
   <div class="btn-row actions">
-    <a href={`/${id}/`} class="btn btn--outline">Vai allo store di {d.citta.replace(/\s*\(.*\)/, '')} <Icon name="arrow" /></a>
+    <a href={`/${id}/`} class="btn btn--outline">Vai allo store di {nomeCitta(d.citta)} <Icon name="arrow" /></a>
     <a href={`/contatti/?negozio=${id}#modulo`} class="link-arrow">Scrivi al negozio</a>
   </div>
 </article>

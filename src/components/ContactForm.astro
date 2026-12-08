@@ -281,16 +281,16 @@ const esigenze = imp.esigenze;
   .num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: .82rem; color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
   .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .choice input { position: absolute; opacity: 0; pointer-events: none; }
-  .choice-box { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--line); background: #fbfcff; cursor: pointer; transition: border-color .2s, box-shadow .2s, background .2s; height: 100%; }
+  .choice-box { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 10px; border: 1.5px solid var(--line); background: #fbfcff; cursor: pointer; transition: border-color .2s, box-shadow .2s, background .2s; height: 100%; }
   .choice-box strong { display: block; color: var(--ink); }
   .choice-box small { color: var(--muted); font-size: .82rem; }
-  .choice .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; background: linear-gradient(135deg, var(--g1), var(--g2)); box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--line); }
-  .choice input:checked + .choice-box { border-color: var(--g1); background: #fff; box-shadow: 0 10px 26px -14px var(--g1), 0 0 0 3px color-mix(in srgb, var(--g1) 18%, transparent); }
+  .choice .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; background: var(--g1); box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--line); }
+  .choice input:checked + .choice-box { border-color: var(--g1); background: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--g1) 18%, transparent); }
   .choice input:focus-visible + .choice-box { outline: 3px solid var(--brand-2); outline-offset: 2px; }
   .grid-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
-  .dyn { padding: 18px; border-radius: 16px; background: linear-gradient(135deg, #f3f8ff, #f2fbf9); border: 1px dashed #cfe0f5; display: grid; gap: 10px; }
+  .dyn { padding: 18px; border-radius: 10px; background: #f7f8fa; border: 1px solid var(--line); display: grid; gap: 10px; }
   .dyn[hidden] { display: none; }
-  .upload { position: relative; display: flex; align-items: center; gap: 10px; min-height: 50px; padding: .7em 1em; border-radius: 12px; border: 1.5px dashed var(--brand-2); background: #fff; color: var(--brand); font-weight: 700; cursor: pointer; overflow: hidden; }
+  .upload { position: relative; display: flex; align-items: center; gap: 10px; min-height: 50px; padding: .7em 1em; border-radius: 8px; border: 1.5px dashed var(--brand-2); background: #fff; color: var(--brand); font-weight: 700; cursor: pointer; overflow: hidden; }
   .upload span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
   .upload:focus-within { outline: 3px solid var(--brand-2); outline-offset: 2px; }

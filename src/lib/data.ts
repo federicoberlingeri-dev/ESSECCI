@@ -52,8 +52,16 @@ export async function getPagina(id: string) {
 /** Testo segnaposto non ancora fornito dal cliente. */
 export const daConfermare = (v?: string) => !v || v.includes('[DA CONFERMARE]');
 
-export const telHref = (t: string) => `tel:${t.replace(/[^\d+]/g, '')}`;
-export const waHref = (t: string) => `https://wa.me/${t.replace(/[^\d]/g, '')}`;
+/** Numero in formato internazionale: i numeri italiani scritti senza prefisso ricevono +39. */
+const intl = (t: string) => {
+  const n = t.replace(/[^\d+]/g, '');
+  return n.startsWith('+') ? n : n.startsWith('00') ? `+${n.slice(2)}` : `+39${n}`;
+};
+export const telHref = (t: string) => `tel:${intl(t)}`;
+export const waHref = (t: string) => `https://wa.me/${intl(t).slice(1)}`;
+
+/** "41043 Formigine (MO)" → "Formigine" (il campo città può contenere CAP e provincia). */
+export const nomeCitta = (c: string) => c.replace(/\s*\(.*\)/, '').replace(/^\d{5}\s+/, '').trim();
 
 export const temaNegozio: Record<NegozioId, string> = { formigine: 't-tim', maranello: 't-mb' };
 
@@ -66,7 +74,7 @@ export function localBusinessLd(n: { id: string; data: { nome: string; indirizzo
     '@type': 'Store',
     name: d.nome,
     url: new URL(`/${n.id}/`, site).href,
-    address: { '@type': 'PostalAddress', streetAddress: d.indirizzo, addressLocality: d.citta.replace(/\s*\(.*\)/, ''), addressRegion: 'MO', addressCountry: 'IT' },
+    address: { '@type': 'PostalAddress', streetAddress: d.indirizzo, addressLocality: nomeCitta(d.citta), postalCode: d.citta.match(/\d{5}/)?.[0], addressRegion: 'MO', addressCountry: 'IT' },
     ...(daConfermare(d.telefono) ? {} : { telephone: d.telefono }),
     ...(daConfermare(d.email) ? {} : { email: d.email }),
     sameAs: Object.values(d.social).filter(Boolean),

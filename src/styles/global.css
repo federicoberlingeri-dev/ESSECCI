@@ -1,11 +1,13 @@
 /* =========================================================
    Essecci Multiservice — design system
    Chiaro, pulito, tocco tech: card bianche + "radial glow".
+   Dic 2026: stile asciugato (meno gradienti/ombre colorate, angoli più netti):
+   il glow resta solo dove identifica i due negozi.
    Temi: .t-tim (rosso/blu, Formigine) · .t-mb (verde acqua/arancio, Maranello) · .t-brand
    ========================================================= */
 
 :root {
-  --bg: #f6f8fc;
+  --bg: #f7f8fa;
   --surface: #ffffff;
   --ink: #0d1a3a;
   --ink-2: #2a3856;
@@ -22,10 +24,10 @@
   --mb-1: #14c2b0;
   --mb-2: #ff9334;
 
-  --radius: 22px;
-  --radius-sm: 14px;
-  --shadow: 0 1px 2px rgb(13 26 58 / .04), 0 12px 32px -12px rgb(13 26 58 / .14);
-  --shadow-lg: 0 2px 4px rgb(13 26 58 / .04), 0 24px 56px -20px rgb(13 26 58 / .22);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgb(13 26 58 / .05), 0 4px 14px -6px rgb(13 26 58 / .08);
+  --shadow-lg: 0 2px 4px rgb(13 26 58 / .05), 0 14px 32px -14px rgb(13 26 58 / .18);
   --wrap: 1180px;
   --gutter: clamp(16px, 4vw, 32px);
   --font: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -43,16 +45,13 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--ink-2);
-  background:
-    radial-gradient(900px 500px at 8% -10%, rgb(59 130 246 / .10), transparent 70%),
-    radial-gradient(800px 480px at 100% 0%, rgb(20 194 176 / .08), transparent 70%),
-    var(--bg);
+  background: var(--bg);
   overflow-x: hidden;
 }
 img, svg { display: block; max-width: 100%; }
 a { color: var(--brand); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--brand-ink); }
-h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.02em; font-weight: 800; }
+h1, h2, h3, h4 { color: var(--ink); line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.015em; font-weight: 700; }
 h1 { font-size: clamp(2.1rem, 5.2vw, 3.6rem); }
 h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); }
 h3 { font-size: 1.2rem; letter-spacing: -.01em; }
@@ -71,10 +70,9 @@ p { margin: 0 0 1em; }
 .section-head p { color: var(--muted); font-size: 1.1rem; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: .5em;
-  font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--accent, var(--brand)); margin-bottom: .9rem;
+  font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent, var(--brand)); margin-bottom: .7rem;
 }
-.eyebrow::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--g2, var(--brand)), var(--g1, var(--brand-2))); }
 .grid { display: grid; gap: clamp(18px, 2.4vw, 28px); }
 .grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
 .grid-3 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
@@ -97,7 +95,7 @@ p { margin: 0 0 1em; }
   background:
     radial-gradient(55% 60% at 12% 10%, var(--g1), transparent 70%),
     radial-gradient(55% 60% at 90% 92%, var(--g2), transparent 70%);
-  filter: blur(26px); opacity: .5; transition: opacity .35s ease, transform .35s ease;
+  filter: blur(28px); opacity: .4; transition: opacity .35s ease, transform .35s ease;
   pointer-events: none;
 }
 /* velo bianco: il glow resta "dietro" la card e dentro appare solo un accenno */
@@ -105,9 +103,10 @@ p { margin: 0 0 1em; }
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
   background: rgb(255 255 255 / .9); pointer-events: none;
 }
-.glow--soft::before { opacity: .22; inset: -10px; filter: blur(20px); }
-a.glow:hover::before, .glow:hover::before { opacity: .62; transform: scale(1.01); }
-.glow--soft:hover::before { opacity: .36; }
+/* card secondarie: niente alone, solo un filo di colore in alto */
+.glow--soft::before { display: none; }
+.glow--soft { border-top: 3px solid var(--g1, var(--brand)); }
+a.glow:hover::before, .glow:hover::before { opacity: .5; }
 .card-link { text-decoration: none; color: inherit; display: block; transition: transform .25s ease, box-shadow .25s ease; }
 .card-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); color: inherit; }
 
@@ -115,23 +114,18 @@ a.glow:hover::before, .glow:hover::before { opacity: .62; transform: scale(1.01)
 .btn {
   --b1: var(--g2, var(--brand)); --b2: var(--g1, var(--brand-2));
   display: inline-flex; align-items: center; justify-content: center; gap: .55em;
-  min-height: 48px; padding: .7em 1.4em; border-radius: 999px;
+  min-height: 48px; padding: .7em 1.4em; border-radius: 10px;
   font: inherit; font-weight: 700; font-size: 1rem; line-height: 1.1; text-decoration: none; cursor: pointer;
   border: 2px solid transparent; transition: transform .2s ease, box-shadow .2s ease, background .2s;
 }
 .btn svg { width: 1.15em; height: 1.15em; flex: none; }
-.btn:hover { transform: translateY(-1px); }
-.btn--primary {
-  color: #fff; background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
-  box-shadow: 0 10px 26px -10px rgb(14 165 233 / .75);
-}
-.btn--primary:hover { color: #fff; box-shadow: 0 14px 32px -10px rgb(14 165 233 / .9); }
+.btn--primary { color: #fff; background: var(--brand); }
+.btn--primary:hover { color: #fff; background: var(--brand-ink); }
 .btn--outline {
   color: var(--ink);
   background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(90deg, var(--b1), var(--b2)) border-box;
-  box-shadow: 0 8px 22px -12px var(--b2);
 }
-.btn--outline:hover { color: var(--ink); box-shadow: 0 12px 28px -10px var(--b2); }
+.btn--outline:hover { color: var(--ink); background: linear-gradient(#f7f8fa, #f7f8fa) padding-box, linear-gradient(90deg, var(--b1), var(--b2)) border-box; }
 .btn--ghost { color: var(--ink); background: transparent; border-color: var(--line); }
 .btn--sm { min-height: 40px; padding: .5em 1.1em; font-size: .92rem; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -141,16 +135,15 @@ a.glow:hover::before, .glow:hover::before { opacity: .62; transform: scale(1.01)
 
 /* ---------- icon badge ---------- */
 .icon-badge {
-  width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; flex: none;
+  width: 48px; height: 48px; border-radius: 10px; display: grid; place-items: center; flex: none;
   color: var(--accent, var(--brand));
-  background: linear-gradient(135deg, color-mix(in srgb, var(--g1, var(--brand)) 14%, white), color-mix(in srgb, var(--g2, var(--brand-2)) 14%, white));
-  border: 1px solid color-mix(in srgb, var(--g2, var(--brand)) 22%, white);
+  background: color-mix(in srgb, var(--accent, var(--brand)) 8%, white);
 }
-.icon-badge svg { width: 26px; height: 26px; }
+.icon-badge svg { width: 24px; height: 24px; }
 
 /* ---------- chips / tags ---------- */
 .chip {
-  display: inline-flex; align-items: center; gap: .4em; padding: .3em .8em; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: .4em; padding: .3em .75em; border-radius: 6px;
   font-size: .82rem; font-weight: 700; background: color-mix(in srgb, var(--accent, var(--brand)) 9%, white);
   color: var(--accent, var(--brand)); border: 1px solid color-mix(in srgb, var(--accent, var(--brand)) 20%, white);
 }
@@ -166,13 +159,10 @@ a.glow:hover::before, .glow:hover::before { opacity: .62; transform: scale(1.01)
 
 /* ---------- page hero ---------- */
 .page-hero { padding-block: clamp(48px, 7vw, 88px) clamp(32px, 4vw, 48px); position: relative; overflow: hidden; }
+.page-hero { background: var(--surface); border-bottom: 1px solid var(--line); }
 .page-hero::after {
-  content: ""; position: absolute; z-index: -1; width: 620px; height: 620px; right: -160px; top: -220px; border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--g1, var(--brand)) 26%, transparent), transparent 65%);
-}
-.page-hero::before {
-  content: ""; position: absolute; z-index: -1; width: 520px; height: 520px; left: -200px; bottom: -300px; border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--g2, var(--brand-2)) 22%, transparent), transparent 65%);
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px;
+  background: linear-gradient(90deg, var(--g1, var(--brand)), var(--g2, var(--brand-2)));
 }
 .page-hero p.lead { font-size: clamp(1.08rem, 1.6vw, 1.25rem); color: var(--muted); max-width: 680px; }
 .breadcrumb { font-size: .88rem; color: var(--muted); margin-bottom: 1rem; }
@@ -185,7 +175,7 @@ a.glow:hover::before, .glow:hover::before { opacity: .62; transform: scale(1.01)
 .field .hint { font-size: .82rem; color: var(--muted); }
 .input, .select, .textarea {
   width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
-  background: #fbfcff; border: 1.5px solid var(--line); border-radius: 12px; padding: .75em .95em; min-height: 50px;
+  background: #fbfcff; border: 1.5px solid var(--line); border-radius: 8px; padding: .75em .95em; min-height: 50px;
   transition: border-color .2s, box-shadow .2s, background .2s;
 }
 .textarea { min-height: 120px; resize: vertical; }
